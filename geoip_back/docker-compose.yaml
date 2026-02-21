@@ -1,0 +1,18 @@
+services:
+  backend:
+    build:
+      context: .       
+      dockerfile: backend/Dockerfile
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://coder-geoip:coder-geoip@5433:5432/coder-geoip
+    ports:
+      - "8000:8000"
+
+  geoip:
+    build:
+      context: .       
+      dockerfile: geoip/Dockerfile
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://coder-geoip:coder-geoip@5433:5432/coder-geoip
